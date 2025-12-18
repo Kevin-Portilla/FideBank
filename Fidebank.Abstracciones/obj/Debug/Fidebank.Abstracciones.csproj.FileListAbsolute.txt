@@ -1,0 +1,6 @@
+L:\U kevin\Programación Avanzada\Proyecto\FideBank\Fidebank.Abstracciones\bin\Debug\Fidebank.Abstracciones.dll
+L:\U kevin\Programación Avanzada\Proyecto\FideBank\Fidebank.Abstracciones\bin\Debug\Fidebank.Abstracciones.pdb
+L:\U kevin\Programación Avanzada\Proyecto\FideBank\Fidebank.Abstracciones\obj\Debug\Fidebank.Abstracciones.csproj.AssemblyReference.cache
+L:\U kevin\Programación Avanzada\Proyecto\FideBank\Fidebank.Abstracciones\obj\Debug\Fidebank.Abstracciones.csproj.CoreCompileInputs.cache
+L:\U kevin\Programación Avanzada\Proyecto\FideBank\Fidebank.Abstracciones\obj\Debug\Fidebank.Abstracciones.dll
+L:\U kevin\Programación Avanzada\Proyecto\FideBank\Fidebank.Abstracciones\obj\Debug\Fidebank.Abstracciones.pdb

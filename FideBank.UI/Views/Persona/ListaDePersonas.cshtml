@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Fidebank.Abstracciones.ModelosParaUI.Persona.PersonaDto>
+
+@{
+    ViewBag.Title = "ListaDePersonas";
+}
+
+<h2>ListaDePersonas</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<div style="overflow-x:auto; max-width:100%;">
+    <table class="table text-nowrap align-middle">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.IdPersona)</th>
+                <th>@Html.DisplayNameFor(model => model.IdentificacionPersona)</th>
+                <th>@Html.DisplayNameFor(model => model.TipoIdentificacion)</th>
+                <th>@Html.DisplayNameFor(model => model.NombrePersona)</th>
+                <th>@Html.DisplayNameFor(model => model.PrimerApellidoPersona)</th>
+                <th>@Html.DisplayNameFor(model => model.SegundoApellidoPersona)</th>
+                <th>@Html.DisplayNameFor(model => model.Telefono)</th>
+                <th>@Html.DisplayNameFor(model => model.CorreoElectronico)</th>
+                <th>@Html.DisplayNameFor(model => model.Direccion)</th>
+                <th>@Html.DisplayNameFor(model => model.EstadoDeRiesgo)</th>
+                <th>@Html.DisplayNameFor(model => model.FechaDeRegistro)</th>
+                <th>@Html.DisplayNameFor(model => model.FechaDeModificacion)</th>
+                <th>@Html.DisplayNameFor(model => model.Estado)</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(m => item.IdPersona)</td>
+                    <td>@Html.DisplayFor(m => item.IdentificacionPersona)</td>
+                    <td>@Html.DisplayFor(m => item.TipoIdentificacion)</td>
+                    <td>@Html.DisplayFor(m => item.NombrePersona)</td>
+                    <td>@Html.DisplayFor(m => item.PrimerApellidoPersona)</td>
+                    <td>@Html.DisplayFor(m => item.SegundoApellidoPersona)</td>
+                    <td>@Html.DisplayFor(m => item.Telefono)</td>
+                    <td>@Html.DisplayFor(m => item.CorreoElectronico)</td>
+                    <td>@Html.DisplayFor(m => item.Direccion)</td>
+                    <td>@Html.DisplayFor(m => item.EstadoDeRiesgo)</td>
+                    <td>@Html.DisplayFor(m => item.FechaDeRegistro)</td>
+                    <td>@Html.DisplayFor(m => item.FechaDeModificacion)</td>
+                    <td>@Html.DisplayFor(m => item.Estado)</td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { idDeLaPersonaABuscar = item.IdPersona }) |
+                        @Html.ActionLink("Details", "Details", new { idDeLaPersonaABuscar = item.IdPersona })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
