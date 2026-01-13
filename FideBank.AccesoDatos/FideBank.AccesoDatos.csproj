@@ -40,8 +40,18 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.3\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.3\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
@@ -52,14 +62,43 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ActividadFinanciera\AgregarActividadFinanciera\AgregarActividadFinancieraAD.cs" />
+    <Compile Include="ActividadFinanciera\EditarActividadFinanciera\EditarActividadFinancieraAD.cs" />
+    <Compile Include="ActividadFinanciera\ListaIdActividadesFinancierasPorPersona\ListaIdActividadesFinancierasPorPersonaAD.cs" />
+    <Compile Include="ActividadFinanciera\ListarActividadFinanciera\ListarActividadFinancieraAD.cs" />
+    <Compile Include="ActividadFinanciera\ObtenerActividadadFinancieraPorId\ObtenerActividadadFinancieraPorIdAD.cs" />
+    <Compile Include="ActividadFinanciera\ObtenerActividadadFinancieraPorNombre\ObtenerActividadadFinancieraPorNombreAD.cs" />
+    <Compile Include="ActividadPersona\ActualizarActividadPersona\ActualizarActividadPersonaAD.cs" />
+    <Compile Include="ActividadPersona\AgregarActividadPersona\AgregarActividadPersonaAD.cs" />
+    <Compile Include="ActividadPersona\ListaDeActividadPersona\ListaDeActividadPersonaAD.cs" />
+    <Compile Include="ActividadPersona\ObtenerActividadPersonaPorId\ObtenerActividadPersonaPorIdAD.cs" />
+    <Compile Include="AnalisisPersona\AgregarAnalisisPersona\AgregarAnalisisPersonaAD.cs" />
+    <Compile Include="AnalisisPersona\ListarAnalisisPersona\ListarAnalisisPersonaAD.cs" />
+    <Compile Include="AnalisisPersona\ObtenerAnalisisPorPersona\ObtenerAnalisisPorPersonaAD.cs" />
+    <Compile Include="ArchivosAnalisis\AgregarArchivoAnalisis\AgregarArchivoAnalisisAD.cs" />
+    <Compile Include="ArchivosAnalisis\ListaDeArchivosAnalisis\ObtenerListaDeArchivoAnalisisAD.cs" />
+    <Compile Include="ArchivosAnalisis\ObtenerArchivoAnalisisPorID\ObtenerArchivoAnalisisPorIDAD.cs" />
+    <Compile Include="Bitacora\AgregarBitacora\AgregarBitacoraAD.cs" />
+    <Compile Include="Bitacora\ListadoBitacora\ListadoBitacoraAD.cs" />
     <Compile Include="Contexto.cs" />
     <Compile Include="Entidades\ActividadFinancieraAD.cs" />
     <Compile Include="Entidades\ActividadPersonaAD.cs" />
+    <Compile Include="Entidades\AnalisisPersonaAD.cs" />
+    <Compile Include="Entidades\ArchivoAnalisisAD.cs" />
+    <Compile Include="Entidades\BitacoraAD.cs" />
+    <Compile Include="Entidades\PalabrasClavesAD.cs" />
     <Compile Include="Entidades\PersonaAD.cs" />
+    <Compile Include="PalabrasClaves\AgregarPalabrasClaves\AgregarPalabrasClavesAD.cs" />
+    <Compile Include="PalabrasClaves\EditarPalabrasClaves\EditarPalabrasClavesAD.cs" />
+    <Compile Include="PalabrasClaves\ListaDePalabrasClaves\ListaDePalabrasClavesAD.cs" />
+    <Compile Include="PalabrasClaves\ObtenerPalabrasClavesPorId\ObtenerPalabrasClavesPorIdAD.cs" />
+    <Compile Include="PalabrasClaves\ObtenerPalabrasClavesPorPalabra\ObtenerPalabrasClavesPorPalabraAD.cs" />
     <Compile Include="Persona\AgregarPersona\AgregarPersonaAD.cs" />
+    <Compile Include="Persona\AnalizarPersona\AnalizarPersonaAD.cs" />
     <Compile Include="Persona\EditarPersona\EditarPersonaAD.cs" />
     <Compile Include="Persona\EliminarPersona\EliminarPersonaAD.cs" />
     <Compile Include="Persona\ListaDePersonas\ObtenerListaDePersonasAD.cs" />
+    <Compile Include="Persona\ObtenerPersonaPorIdentificacion\ObtenerPersonaPorIdentificacionAD.cs" />
     <Compile Include="Persona\ObtenerPersonaPorId\ObtenerPersonaPorIdAD.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

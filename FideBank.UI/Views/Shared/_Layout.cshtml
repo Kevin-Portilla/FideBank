@@ -1,41 +1,679 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - Mi aplicación ASP.NET</title>
+    <title>@ViewBag.Title - FideBank</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Wrapper Principal */
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            min-height: calc(100vh - 250px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1e3c72 0%, #2a5298 100%);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+            .sidebar.hidden {
+                transform: translateX(-100%);
+            }
+
+        /* Logo en Sidebar */
+        .sidebar-logo {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+            .sidebar-logo h2 {
+                color: white;
+                font-size: 1.8rem;
+                font-weight: 700;
+                margin: 0;
+                letter-spacing: 1px;
+            }
+
+            .sidebar-logo p {
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 0.85rem;
+                margin-top: 0.5rem;
+            }
+
+        /* Menú de navegación */
+        .sidebar-nav {
+            flex: 1;
+            padding: 1.5rem 0;
+        }
+
+        .nav-section-title {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 1rem 1.5rem 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            gap: 1rem;
+        }
+
+            .sidebar-nav a:hover {
+                background: rgba(255, 255, 255, 0.1);
+                border-left-color: #5dade2;
+                padding-left: 2rem;
+            }
+
+            .sidebar-nav a i {
+                font-size: 1.2rem;
+                width: 24px;
+                text-align: center;
+            }
+
+        /* Usuario en sidebar con dropdown */
+        .sidebar-user {
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-user-toggle {
+            cursor: pointer;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .sidebar-user-toggle:hover {
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+        .sidebar-user-info {
+            flex: 1;
+        }
+
+            .sidebar-user-info h4 {
+                color: white;
+                font-size: 0.95rem;
+                margin: 0;
+                font-weight: 600;
+            }
+
+            .sidebar-user-info p {
+                color: rgba(255, 255, 255, 0.7);
+                font-size: 0.8rem;
+                margin: 0.25rem 0 0;
+            }
+
+        .sidebar-user-arrow {
+            color: rgba(255, 255, 255, 0.7);
+            transition: transform 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+            .sidebar-user-arrow.open {
+                transform: rotate(180deg);
+            }
+
+        .sidebar-user-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+            .sidebar-user-menu.show {
+                max-height: 200px;
+                margin-top: 0.5rem;
+            }
+
+            .sidebar-user-menu a,
+            .sidebar-user-menu button {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.75rem 1rem;
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+                background: transparent;
+                border: none;
+                width: 100%;
+                text-align: left;
+                cursor: pointer;
+                font-size: 0.9rem;
+            }
+
+                .sidebar-user-menu a:hover,
+                .sidebar-user-menu button:hover {
+                    background: rgba(255, 255, 255, 0.1);
+                    padding-left: 1.5rem;
+                    color: white;
+                }
+
+            .sidebar-user-menu i {
+                width: 20px;
+                text-align: center;
+            }
+
+        /* Botón toggle sidebar */
+        .sidebar-toggle {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: linear-gradient(135deg, #2a5298, #3498db);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+            .sidebar-toggle:hover {
+                transform: scale(1.1);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            }
+
+        /* Contenido principal */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+            transition: margin-left 0.3s ease;
+        }
+
+            .main-content.expanded {
+                margin-left: 0;
+            }
+
+        /* Header superior */
+        .top-header {
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .top-header h1 {
+                color: #2a5298;
+                font-size: 1.5rem;
+                margin: 0;
+            }
+
+        /* Contenedor del body */
+        .body-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        /* Footer Compacto */
+        footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: auto;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+            .footer-left p {
+                margin: 0;
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 0.9rem;
+            }
+
+        .footer-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+            .footer-link:hover {
+                color: white;
+            }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+            .social-links a {
+                width: 35px;
+                height: 35px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+                color: white;
+                text-decoration: none;
+            }
+
+                .social-links a:hover {
+                    background: #5dade2;
+                    transform: translateY(-3px);
+                }
+
+        /* Responsive */
+        @@media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+                .sidebar.show {
+                    transform: translateX(0);
+                }
+
+            .sidebar-toggle {
+                display: flex;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .top-header {
+                padding-left: 4rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .body-content {
+                padding: 1rem;
+            }
+
+            .top-header {
+                padding: 1rem 1rem 1rem 4rem;
+            }
+
+                .top-header h1 {
+                    font-size: 1.2rem;
+                }
+        }
+
+        /* Cards informativos */
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid #3498db;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .info-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: -50px;
+                width: 150px;
+                height: 150px;
+                background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(93, 173, 226, 0.05));
+                border-radius: 50%;
+            }
+
+            .info-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 40px rgba(52, 152, 219, 0.2);
+            }
+
+        .info-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #2a5298, #3498db);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+            .info-card-icon i {
+                font-size: 2rem;
+                color: white;
+            }
+
+        .info-card h3 {
+            color: #2a5298;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .info-card-features {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+            .info-card-features li {
+                padding: 0.5rem 0;
+                color: #555;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+                .info-card-features li i {
+                    color: #3498db;
+                    font-size: 0.8rem;
+                }
+
+        .info-card-button {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #2a5298, #3498db);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+            .info-card-button:hover {
+                transform: scale(1.05);
+                box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+                color: white;
+            }
+
+        /* Hero section para página de inicio */
+        .welcome-hero {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+            .welcome-hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                font-weight: 700;
+            }
+
+            .welcome-hero p {
+                font-size: 1.2rem;
+                opacity: 0.9;
+                max-width: 700px;
+                margin: 0 auto;
+            }
+
+        /* Animaciones */
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .body-content > * {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Scrollbar personalizado para sidebar */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+            .sidebar::-webkit-scrollbar-thumb:hover {
+                background: rgba(255, 255, 255, 0.5);
+            }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-        <div class="container">
-            @Html.ActionLink("Nombre de la aplicación", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Alternar navegación" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Módulo de Personas", "ListaDePersonas", "Persona", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Acerca de", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contacto", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                </ul>
+    <!-- Botón toggle para móviles -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="main-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <a href="@Url.Action("Index", "Home")" style="text-decoration: none; color: inherit;">
+                    <h2>FideBank</h2>
+                    <p>Sistema de Gestión Financiera</p>
+                </a>
             </div>
+
+            <nav class="sidebar-nav">
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <div class="nav-section-title">Módulos Principales</div>
+                    <a href="@Url.Action("ListaDePersonas", "Persona")">
+                        <i class="fas fa-users"></i>
+                        <span>Módulo de Personas</span>
+                    </a>
+                    <a href="@Url.Action("ListaArchivosAnalisis", "ArchivoAnalisis")">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Archivos de Análisis</span>
+                    </a>
+                    <a href="@Url.Action("ListaDePalabrasClaves", "PalabrasClaves")">
+                        <i class="fas fa-key"></i>
+                        <span>Palabras Claves</span>
+                    </a>
+                    <a href="@Url.Action("ListaAnalisisPersona", "AnalisisPersona")">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Análisis Persona</span>
+                    </a>
+
+                    if (User.IsInRole("Administrador"))
+                    {
+                        <div class="nav-section-title">Administración</div>
+                        <a href="@Url.Action("Index", "ActividadFinanciera")">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>Actividades Financieras</span>
+                        </a>
+                        <a href="@Url.Action("ListadoBitacora", "Bitacora")">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Bitácora</span>
+                        </a>
+                    }
+                }
+            </nav>
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <div class="sidebar-user">
+                    <button class="sidebar-user-toggle" onclick="toggleUserMenu()">
+                        <div class="sidebar-user-info">
+                            <h4>@User.Identity.Name</h4>
+                            <p>@(User.IsInRole("Administrador") ? "Administrador" : "Analista")</p>
+                        </div>
+                        <i class="fas fa-chevron-down sidebar-user-arrow" id="userMenuArrow"></i>
+                    </button>
+
+                    <div class="sidebar-user-menu" id="userMenu">
+                        <a href="@Url.Action("Index", "Manage")">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Gestionar cuenta</span>
+                        </a>
+                        @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", style = "margin: 0;" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" style="font-family: inherit;">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Cerrar sesión</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="sidebar-user">
+                    <a href="@Url.Action("Login", "Account")" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: white; text-decoration: none; border-radius: 8px; background: rgba(255, 255, 255, 0.1);">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Iniciar sesión</span>
+                    </a>
+                    <a href="@Url.Action("Register", "Account")" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; margin-top: 0.5rem; color: white; text-decoration: none; border-radius: 8px; background: rgba(255, 255, 255, 0.1);">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Registrarse</span>
+                    </a>
+                </div>
+            }
+        </aside>
+
+        <!-- Contenido Principal -->
+        <div class="main-content" id="mainContent">
+            <div class="top-header">
+                <h1>@ViewBag.Title</h1>
+            </div>
+
+            <div class="body-content">
+                @RenderBody()
         </div>
-    </nav>
-    <div class="container body-content">
-        @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - Mi aplicación ASP.NET</p>
-        </footer>
     </div>
 
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
-    @RenderSection("scripts", required: false)
+    @RenderSection("Scripts", required: false)
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('show');
+        }
+
+        function toggleUserMenu() {
+            const userMenu = document.getElementById('userMenu');
+            const arrow = document.getElementById('userMenuArrow');
+            userMenu.classList.toggle('show');
+            arrow.classList.toggle('open');
+        }
+
+        // Cerrar sidebar al hacer click fuera en móvil
+        document.addEventListener('click', function (event) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.sidebar-toggle');
+
+            if (window.innerWidth <= 992) {
+                if (!sidebar.contains(event.target) && !toggle.contains(event.target)) {
+                    sidebar.classList.remove('show');
+                }
+            }
+        });
+    </script>
 </body>
 </html>

@@ -12,7 +12,7 @@ namespace FideBank.LogicaDeNegocio.Persona.ObtenerPersonaPorId
 {
     public class ObtenerPersonaPorIdLN : IObtenerPersonaPorIdLN
     {
-        private readonly IObtenerPersonaPorIdAD _obtenerPersonaPorIdAD;
+        private IObtenerPersonaPorIdAD _obtenerPersonaPorIdAD;
 
         public ObtenerPersonaPorIdLN()
         {

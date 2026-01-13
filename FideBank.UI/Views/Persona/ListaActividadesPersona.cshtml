@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Fidebank.Abstracciones.ModelosParaUI.ActividadPersona.ActividadPersonaDto>
+
+@{
+    ViewBag.Title = "ListaActividadesPersona";
+}
+
+<h2>ListaActividadesPersona</h2>
+
+<p>
+    @Html.ActionLink("Agregar Actividad", "AgregarActividadPersona", new { IdPersona = (int)ViewBag.IdPersonaActual })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IdActividadPersona)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IdActividadFinanciera)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IdPersona)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeModificacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Estado)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.IdActividadPersona)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IdActividadFinanciera)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.IdPersona)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaDeModificacion)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Estado)
+        </td>
+        <td>
+            @Html.ActionLink("Actualizar estado", "ActualizarEstadoActividadPersona", new {item.IdActividadPersona}) |
+        </td>
+    </tr>
+}
+
+</table>

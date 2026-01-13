@@ -1,122 +1,401 @@
 ﻿@model Fidebank.Abstracciones.ModelosParaUI.Persona.PersonaDto
 
 @{
-    ViewBag.Title = "Details";
+    ViewBag.Title = "Detalles de Persona";
 }
 
-<h2>Details</h2>
+<style>
+        .page-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
 
-<div>
-    <h4>PersonaDto</h4>
-    <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.HiddenFor(model => model.IdPersona)
-        </dt>
+            .page-header h2 {
+                color: #2a5298;
+                margin: 0;
+                font-size: 1.8rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
 
-        <dd>
-            @Html.HiddenFor(model => model.IdPersona)
-        </dd>
+        .details-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.IdentificacionPersona)
-        </dt>
+        .details-section {
+            margin-bottom: 2rem;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.IdentificacionPersona)
-        </dd>
+            .details-section h4 {
+                color: #2a5298;
+                font-size: 1.2rem;
+                font-weight: 600;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid #e3f2fd;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.TipoIdentificacion)
-        </dt>
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.TipoIdentificacion)
-        </dd>
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.NombrePersona)
-        </dt>
+        .detail-label {
+            color: #777;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.NombrePersona)
-        </dd>
+        .detail-value {
+            color: #333;
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 0.75rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 3px solid #2a5298;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.PrimerApellidoPersona)
-        </dt>
+            .detail-value.empty {
+                color: #999;
+                font-style: italic;
+            }
 
-        <dd>
-            @Html.DisplayFor(model => model.PrimerApellidoPersona)
-        </dd>
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.SegundoApellidoPersona)
-        </dt>
+        .badge-fisica {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.SegundoApellidoPersona)
-        </dd>
+        .badge-juridica {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Telefono)
-        </dt>
+        .badge-sin-analisis {
+            background: #f5f5f5;
+            color: #757575;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.Telefono)
-        </dd>
+        .badge-bajo {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.CorreoElectronico)
-        </dt>
+        .badge-medio {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.CorreoElectronico)
-        </dd>
+        .badge-alto {
+            background: #ffebee;
+            color: #c62828;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Direccion)
-        </dt>
+        .badge-critico {
+            background: #b71c1c;
+            color: white;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.Direccion)
-        </dd>
+        .badge-activo {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.EstadoDeRiesgo)
-        </dt>
+        .badge-inactivo {
+            background: #ffebee;
+            color: #c62828;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.EstadoDeRiesgo)
-        </dd>
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.FechaDeRegistro)
-        </dt>
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #2a5298, #3498db);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.FechaDeRegistro)
-        </dd>
+            .btn-primary-custom:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+                color: white;
+            }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.FechaDeModificacion)
-        </dt>
+        .btn-secondary-custom {
+            background: #f5f5f5;
+            color: #555;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid #e0e0e0;
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.FechaDeModificacion)
-        </dd>
+            .btn-secondary-custom:hover {
+                background: #e0e0e0;
+                color: #333;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Estado)
-        </dt>
+        .status-card {
+            background: linear-gradient(135deg, #2a5298, #3498db);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
 
-        <dd>
-            @Html.DisplayFor(model => model.Estado)
-        </dd>
+            .status-card i {
+                font-size: 2.5rem;
+            }
 
-    </dl>
+            .status-card .status-info {
+                flex: 1;
+            }
+
+                .status-card .status-info h3 {
+                    margin: 0;
+                    font-size: 1.1rem;
+                    font-weight: 600;
+                    opacity: 0.9;
+                }
+
+                .status-card .status-info p {
+                    margin: 0.5rem 0 0 0;
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                }
+
+        @@media (max-width: 768px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary-custom,
+            .btn-secondary-custom {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .status-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    @@keyframes
+        fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .details-container {
+            animation: fadeIn 0.5s ease;
+        }
+</style>
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-user-circle"></i> Detalles de Persona
+    </h2>
 </div>
-<p>
-    @Html.ActionLink("Edit", "Edit", new { idDeLaPersonaABuscar = Model.IdPersona }) |
-    @Html.ActionLink("Back to List", "ListaDePersonas")
-</p>
+
+@{
+    string tipoTexto = Model.TipoIdentificacion == 1 ? "Física" : Model.TipoIdentificacion == 2 ? "Jurídica" : "Desconocido";
+    string claseTipo = Model.TipoIdentificacion == 1 ? "badge-fisica" : Model.TipoIdentificacion == 2 ? "badge-juridica" : "badge-sin-analisis";
+
+    string riesgoTexto = Model.EstadoDeRiesgo == 0 ? "Sin análisis" :
+                         Model.EstadoDeRiesgo == 1 ? "Bajo" :
+                         Model.EstadoDeRiesgo == 2 ? "Medio" :
+                         Model.EstadoDeRiesgo == 3 ? "Alto" :
+                         Model.EstadoDeRiesgo == 4 ? "Crítico" : "Desconocido";
+
+    string claseRiesgo = Model.EstadoDeRiesgo == 0 ? "badge-sin-analisis" :
+                         Model.EstadoDeRiesgo == 1 ? "badge-bajo" :
+                         Model.EstadoDeRiesgo == 2 ? "badge-medio" :
+                         Model.EstadoDeRiesgo == 3 ? "badge-alto" :
+                         Model.EstadoDeRiesgo == 4 ? "badge-critico" : "badge-sin-analisis";
+}
+
+<div class="status-card">
+    <i class="fas fa-shield-alt"></i>
+    <div class="status-info">
+        <h3>Estado de Riesgo</h3>
+        <p><span class="badge @claseRiesgo">@riesgoTexto</span></p>
+    </div>
+    <div class="status-info">
+        <h3>Estado</h3>
+        <p><span class="badge @(Model.Estado ? "badge-activo" : "badge-inactivo")">@(Model.Estado ? "Activo" : "Inactivo")</span></p>
+    </div>
+</div>
+
+<div class="details-container">
+    <div class="details-section">
+        <h4><i class="fas fa-id-card"></i> Información de Identificación</h4>
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.IdentificacionPersona)</span>
+                <div class="detail-value">
+                    <strong>@Html.DisplayFor(model => model.IdentificacionPersona)</strong>
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.TipoIdentificacion)</span>
+                <div class="detail-value">
+                    <span class="badge @claseTipo">@tipoTexto</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="details-section">
+        <h4><i class="fas fa-user"></i> Información Personal</h4>
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.NombrePersona)</span>
+                <div class="detail-value @(string.IsNullOrEmpty(Model.NombrePersona) ? "empty" : "")">
+                    @(string.IsNullOrEmpty(Model.NombrePersona) ? "No especificado" : Model.NombrePersona)
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.PrimerApellidoPersona)</span>
+                <div class="detail-value @(string.IsNullOrEmpty(Model.PrimerApellidoPersona) ? "empty" : "")">
+                    @(string.IsNullOrEmpty(Model.PrimerApellidoPersona) ? "No especificado" : Model.PrimerApellidoPersona)
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.SegundoApellidoPersona)</span>
+                <div class="detail-value @(string.IsNullOrEmpty(Model.SegundoApellidoPersona) ? "empty" : "")">
+                    @(string.IsNullOrEmpty(Model.SegundoApellidoPersona) ? "No especificado" : Model.SegundoApellidoPersona)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="details-section">
+        <h4><i class="fas fa-address-book"></i> Información de Contacto</h4>
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.Telefono)</span>
+                <div class="detail-value @(string.IsNullOrEmpty(Model.Telefono) ? "empty" : "")">
+                    @(string.IsNullOrEmpty(Model.Telefono) ? "No especificado" : Model.Telefono)
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.CorreoElectronico)</span>
+                <div class="detail-value @(string.IsNullOrEmpty(Model.CorreoElectronico) ? "empty" : "")">
+                    @(string.IsNullOrEmpty(Model.CorreoElectronico) ? "No especificado" : Model.CorreoElectronico)
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.Direccion)</span>
+                <div class="detail-value @(string.IsNullOrEmpty(Model.Direccion) ? "empty" : "")">
+                    @(string.IsNullOrEmpty(Model.Direccion) ? "No especificado" : Model.Direccion)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="details-section">
+        <h4><i class="fas fa-clock"></i> Información de Auditoría</h4>
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.FechaDeRegistro)</span>
+                <div class="detail-value">
+                    @Html.DisplayFor(model => model.FechaDeRegistro)
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">@Html.DisplayNameFor(model => model.FechaDeModificacion)</span>
+                <div class="detail-value">
+                    @Html.DisplayFor(model => model.FechaDeModificacion)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-buttons">
+        @Html.ActionLink("Editar", "Edit", new { idDeLaPersonaABuscar = Model.IdPersona }, new { @class = "btn-primary-custom" })
+        @Html.ActionLink("Regresar a la Lista", "ListaDePersonas", null, new { @class = "btn-secondary-custom" })
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+}

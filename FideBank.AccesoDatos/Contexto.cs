@@ -15,6 +15,16 @@ namespace FideBank.AccesoDatos
         {
             Database.SetInitializer<Contexto>(null);
         }
+
+        public DbSet<ActividadPersonaAD> ActividadesPersona { get; set; }
         public DbSet<PersonaAD> Persona { get; set; }
+
+        public DbSet<ArchivoAnalisisAD> ArchivosDeAnalisi { get; set; }
+
+        public DbSet<ActividadFinancieraAD> Actividades_Financiera { get; set; }
+
+        public DbSet<BitacoraAD> Bitacoras { get; set; }
+        public DbSet<PalabrasClavesAD> PalabrasClave { get; set; }
+        public DbSet<AnalisisPersonaAD> AnalisisPersonas { get; set; }
     }
 }

@@ -1,0 +1,48 @@
+﻿@model Fidebank.Abstracciones.ModelosParaUI.ArchivoAnalisis.ArchivoAnalisisDto
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>ArchivoAnalisisDto</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Nombre)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TextoDelArchivo)
+        </dt>
+        <dd>
+            <textarea class="form-control" rows="5" readonly style="resize: both; min-width: 100%;">@Model.TextoDelArchivo</textarea>
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Fuente)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Fuente)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.FechaDeRegistro)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Regresar", "ListaArchivosAnalisis")
+</p>

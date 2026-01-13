@@ -1,168 +1,398 @@
 ﻿@model Fidebank.Abstracciones.ModelosParaUI.Persona.PersonaDto
 
 @{
-    ViewBag.Title = "Edit";
+    ViewBag.Title = "Editar Persona";
 }
 
-<h2>Edit</h2>
+<style>
+        .page-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+            .page-header h2 {
+                color: #2a5298;
+                margin: 0;
+                font-size: 1.8rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+            .form-section h4 {
+                color: #2a5298;
+                font-size: 1.2rem;
+                font-weight: 600;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid #e3f2fd;
+            }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2a5298;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .info-box i {
+                color: #2a5298;
+                font-size: 1.2rem;
+            }
+
+            .info-box p {
+                margin: 0;
+                color: #555;
+                font-size: 0.9rem;
+            }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-label {
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
 
 
-@using (Html.BeginForm())
-{
-    @Html.AntiForgeryToken()
-    
-    <div class="form-horizontal">
-        <h4>PersonaDto</h4>
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-        <div class="form-group">
-            @Html.HiddenFor(model => model.IdPersona, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.HiddenFor(model => model.IdPersona, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.IdPersona, "", new { @class = "text-danger" })
-            </div>
+
+        select.form-control {
+            cursor: pointer;
+            background-color: #fafafa;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232a5298' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 12px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+            select.form-control:hover {
+                background-color: white;
+            }
+
+            select.form-control:focus {
+                background-color: white;
+            }
+
+        .text-danger {
+            color: #c62828;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        .validation-summary-errors {
+            background: #ffebee;
+            border-left: 4px solid #c62828;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+            .validation-summary-errors ul {
+                margin: 0;
+                padding-left: 1.5rem;
+            }
+
+                .validation-summary-errors ul li {
+                    color: #c62828;
+                    margin-bottom: 0.25rem;
+                }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 2rem;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #2a5298, #3498db);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .btn-primary-custom:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            }
+
+            .btn-primary-custom:active {
+                transform: translateY(0);
+            }
+
+        .btn-secondary-custom {
+            background: #f5f5f5;
+            color: #555;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid #e0e0e0;
+        }
+
+            .btn-secondary-custom:hover {
+                background: #e0e0e0;
+                color: #333;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -0.75rem;
+        }
+
+        .col-md-6 {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 0.75rem;
+        }
+
+        .col-md-12 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            padding: 0 0.75rem;
+        }
+
+        .field-required::after {
+            content: " *";
+            color: #c62828;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-inactive {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        @@media (max-width: 768px) {
+            .col-md-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary-custom,
+            .btn-secondary-custom {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    @@keyframes
+        fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .form-container {
+            animation: fadeIn 0.5s ease;
+        }
+</style>
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-user-edit"></i> Editar Persona
+    </h2>
+</div>
+
+<div class="form-container">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger validation-summary-errors" })
+
+        @Html.HiddenFor(model => model.IdPersona)
+
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i>
+            <p>Modifique los datos de la persona. Los campos marcados con <strong style="color: #c62828;">*</strong> son obligatorios.</p>
         </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.IdentificacionPersona, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.TextBoxFor(model => model.IdentificacionPersona, new
-                    {
-                        @class = "form-control",
-                        @readonly = "readonly",
-                        @disabled = "disabled",
-                        @style = "background-color: #e9ecef; cursor: not-allowed;"
-                    })
-                @Html.ValidationMessageFor(model => model.IdentificacionPersona, "", new { @class = "text-danger" })
-            </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.TipoIdentificacion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.TextBoxFor(model => model.TipoIdentificacion, new
-                   {
-                       @class = "form-control",
-                       @readonly = "readonly",
-                       @disabled = "disabled",
-                       @style = "background-color: #e9ecef; cursor: not-allowed;"
-                   })
-                @Html.ValidationMessageFor(model => model.TipoIdentificacion, "", new { @class = "text-danger" })
-            </div>
-        </div>
+        <div class="form-section">
+            <h4><i class="fas fa-user"></i> Información Personal</h4>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.NombrePersona, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.NombrePersona, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.NombrePersona, "", new { @class = "text-danger" })
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NombrePersona, new { @class = "control-label field-required" })
+                        @Html.EditorFor(model => model.NombrePersona, new { htmlAttributes = new { @class = "form-control", placeholder = "Ingrese el nombre" } })
+                        @Html.ValidationMessageFor(model => model.NombrePersona, "", new { @class = "text-danger" })
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.PrimerApellidoPersona, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.PrimerApellidoPersona, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.PrimerApellidoPersona, "", new { @class = "text-danger" })
-            </div>
-        </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.PrimerApellidoPersona, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.PrimerApellidoPersona, new { htmlAttributes = new { @class = "form-control", placeholder = "Primer apellido" } })
+                        @Html.ValidationMessageFor(model => model.PrimerApellidoPersona, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.SegundoApellidoPersona, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.SegundoApellidoPersona, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.SegundoApellidoPersona, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Telefono, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.CorreoElectronico, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Direccion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Direccion, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Direccion, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.EstadoDeRiesgo, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.TextBoxFor(model => model.EstadoDeRiesgo, new
-                   {
-                       @class = "form-control",
-                       @readonly = "readonly",
-                       @disabled = "disabled",
-                       @style = "background-color: #e9ecef; cursor: not-allowed;"
-                   })
-                @Html.ValidationMessageFor(model => model.EstadoDeRiesgo, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.FechaDeRegistro, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.TextBoxFor(model => model.FechaDeRegistro, new
-                   {
-                       @class = "form-control",
-                       @readonly = "readonly",
-                       @disabled = "disabled",
-                       @style = "background-color: #e9ecef; cursor: not-allowed;"
-                   })
-                @Html.ValidationMessageFor(model => model.FechaDeRegistro, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.FechaDeModificacion, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.TextBoxFor(model => model.FechaDeModificacion, new
-                   {
-                       @class = "form-control",
-                       @readonly = "readonly",
-                       @disabled = "disabled",
-                       @style = "background-color: #e9ecef; cursor: not-allowed;"
-                   })
-                @Html.ValidationMessageFor(model => model.FechaDeModificacion, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Estado, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                <div class="checkbox">
-                    @Html.EditorFor(model => model.Estado)
-                    @Html.ValidationMessageFor(model => model.Estado, "", new { @class = "text-danger" })
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.SegundoApellidoPersona, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.SegundoApellidoPersona, new { htmlAttributes = new { @class = "form-control", placeholder = "Segundo apellido" } })
+                        @Html.ValidationMessageFor(model => model.SegundoApellidoPersona, "", new { @class = "text-danger" })
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Save" class="btn btn-default" />
+        <div class="form-section">
+            <h4><i class="fas fa-address-book"></i> Información de Contacto</h4>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Telefono, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control", placeholder = "Número de teléfono", type = "tel" } })
+                        @Html.ValidationMessageFor(model => model.Telefono, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CorreoElectronico, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.CorreoElectronico, new { htmlAttributes = new { @class = "form-control", placeholder = "correo@ejemplo.com", type = "email" } })
+                        @Html.ValidationMessageFor(model => model.CorreoElectronico, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Direccion, new { @class = "control-label" })
+                        @Html.EditorFor(model => model.Direccion, new { htmlAttributes = new { @class = "form-control", placeholder = "Dirección completa" } })
+                        @Html.ValidationMessageFor(model => model.Direccion, "", new { @class = "text-danger" })
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-}
 
-<div>
-    @Html.ActionLink("Back to List", "ListaDePersonas")
+        <div class="form-section">
+            <h4><i class="fas fa-toggle-on"></i> Estado de la Persona</h4>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Estado, new { @class = "control-label" })
+                        @Html.DropDownListFor(model => model.Estado,
+                            new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Activo", Value = "true" },
+                                new SelectListItem { Text = "Inactivo", Value = "false" }
+                            },
+                            new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Estado, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary-custom">
+                <i class="fas fa-save"></i> Guardar
+            </button>
+            @Html.ActionLink("Regresar", "ListaDePersonas", null, new { @class = "btn-secondary-custom" })
+        </div>
+    }
 </div>
 
 @section Scripts {
     @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 }

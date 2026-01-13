@@ -26,6 +26,8 @@ namespace FideBank.LogicaDeNegocio.Persona.AgregarPersona
         {
             laPersonaParaGuardar.FechaDeRegistro = _fecha.ObtenerFecha();
             laPersonaParaGuardar.FechaDeModificacion = null;
+            laPersonaParaGuardar.Estado = true;
+            laPersonaParaGuardar.EstadoDeRiesgo = 0;
             int cantidadDeFilasAfectas = await _agregarPersonaAD.Agregar(laPersonaParaGuardar);
             return cantidadDeFilasAfectas;
         }

@@ -1,33 +1,128 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "Inicio";
 }
 
 <main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
+    <div class="welcome-hero">
+        <h1>Bienvenido a FideBank</h1>
+        <p>Tu socio financiero de confianza. Ofrecemos soluciones bancarias innovadoras y seguras.</p>
+    </div>
 
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+    <div class="info-cards-grid">
+        <div class="info-card">
+            <div class="info-card-icon">
+                <i class="fas fa-credit-card"></i>
+            </div>
+            <h3>Tarjetas de Crédito</h3>
+            <p>Aprovecha los beneficios exclusivos de nuestras tarjetas de crédito</p>
+            <ul class="info-card-features">
+                <li><i class="fas fa-check-circle"></i> Hasta 5% cashback</li>
+                <li><i class="fas fa-check-circle"></i> Sin anualidad primer año</li>
+                <li><i class="fas fa-check-circle"></i> Millas aéreas ilimitadas</li>
+                <li><i class="fas fa-check-circle"></i> Seguro de viaje incluido</li>
+            </ul>
+            <a href="#" class="info-card-button">Solicitar ahora</a>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon">
+                <i class="fas fa-wallet"></i>
+            </div>
+            <h3>Tarjetas de Débito</h3>
+            <p>Control total de tus finanzas con nuestras tarjetas de débito inteligentes</p>
+            <ul class="info-card-features">
+                <li><i class="fas fa-check-circle"></i> Retiros sin comisión</li>
+                <li><i class="fas fa-check-circle"></i> Compras en línea seguras</li>
+                <li><i class="fas fa-check-circle"></i> Alertas en tiempo real</li>
+                <li><i class="fas fa-check-circle"></i> Apple Pay y Google Pay</li>
+            </ul>
+            <a href="#" class="info-card-button">Más información</a>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon">
+                <i class="fas fa-piggy-bank"></i>
+            </div>
+            <h3>Cuentas de Ahorro</h3>
+            <p>Haz crecer tu dinero con tasas de interés competitivas</p>
+            <ul class="info-card-features">
+                <li><i class="fas fa-check-circle"></i> Hasta 4.5% de interés anual</li>
+                <li><i class="fas fa-check-circle"></i> Sin saldo mínimo</li>
+                <li><i class="fas fa-check-circle"></i> Retiros ilimitados</li>
+                <li><i class="fas fa-check-circle"></i> Banca en línea 24/7</li>
+            </ul>
+            <a href="#" class="info-card-button">Abrir cuenta</a>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon">
+                <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <h3>Préstamos Personales</h3>
+            <p>Financia tus proyectos con las mejores condiciones del mercado</p>
+            <ul class="info-card-features">
+                <li><i class="fas fa-check-circle"></i> Desde 8.9% tasa anual</li>
+                <li><i class="fas fa-check-circle"></i> Hasta 60 meses de plazo</li>
+                <li><i class="fas fa-check-circle"></i> Aprobación en 24 horas</li>
+                <li><i class="fas fa-check-circle"></i> Sin comisiones ocultas</li>
+            </ul>
+            <a href="#" class="info-card-button">Simular préstamo</a>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Banca Móvil</h3>
+            <p>Gestiona tus finanzas desde cualquier lugar con nuestra app</p>
+            <ul class="info-card-features">
+                <li><i class="fas fa-check-circle"></i> Transferencias instantáneas</li>
+                <li><i class="fas fa-check-circle"></i> Pago de servicios</li>
+                <li><i class="fas fa-check-circle"></i> Autenticación biométrica</li>
+                <li><i class="fas fa-check-circle"></i> Disponible iOS y Android</li>
+            </ul>
+            <a href="#" class="info-card-button">Descargar app</a>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Inversiones</h3>
+            <p>Haz que tu dinero trabaje para ti con nuestros planes de inversión</p>
+            <ul class="info-card-features">
+                <li><i class="fas fa-check-circle"></i> Fondos de inversión</li>
+                <li><i class="fas fa-check-circle"></i> Asesoría personalizada</li>
+                <li><i class="fas fa-check-circle"></i> Diversificación automática</li>
+                <li><i class="fas fa-check-circle"></i> Desde $100 mensuales</li>
+            </ul>
+            <a href="#" class="info-card-button">Empezar a invertir</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; @DateTime.Now.Year FideBank - Sistema de Gestión Financiera</p>
+                    <a href="#" class="footer-link">Política de Privacidad</a>
+                    <a href="#" class="footer-link">Términos de Uso</a>
+                </div>
+
+                <div class="footer-right">
+                    <p style="margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">
+                        <i class="fas fa-map-marker-alt"></i> San José, Costa Rica
+                    </p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
     </div>
 </main>

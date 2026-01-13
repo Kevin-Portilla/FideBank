@@ -1,0 +1,76 @@
+﻿@model IEnumerable<Fidebank.Abstracciones.ModelosParaUI.ArchivoAnalisis.ArchivoAnalisisDto>
+
+@{
+    ViewBag.Title = "ListaArchivosAnalisis";
+}
+
+<h2>ListaArchivosAnalisis</h2>
+
+<p>
+    @Html.ActionLink("Registrar", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Nombre)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TextoDelArchivo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Fuente)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.TextoDelArchivo))
+                {
+                    if (item.TextoDelArchivo.Length > 10)
+                    {
+                        @item.TextoDelArchivo.Substring(0, 10)<text>...</text>
+                    }
+                    else
+                    {
+                        @item.TextoDelArchivo
+                    }
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fuente)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+            </td>
+            <td>
+                @Html.ActionLink("Detalles", "Details", new { idDelArchivoAnalisisABuscar = item.IdArchivo })
+            </td>
+        </tr>
+    }
+
+</table>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["mensaje"] != null)
+    {
+        <script>
+            Swal.fire({
+                title: '@(TempData["tipo"].ToString() == "success" ? "¡Éxito!" : "Aviso")',
+                text: '@TempData["mensaje"]',
+                icon: '@TempData["tipo"]',
+                confirmButtonText: 'Aceptar'
+            });
+        </script>
+    }
+}

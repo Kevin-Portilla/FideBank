@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -12,6 +13,8 @@
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -31,9 +34,26 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.4.2.3\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.4.2.3\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -42,22 +62,89 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccesoADatos\ActividadFinanciera\AgregarActividadFinanciera\IAgregarActividadFinancieraAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\EditarActividadFinanciera\IEditarActividadFinancieraAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\ListaIdActividadesFinancierasPorPersona\IListaIdActividadesFinancierasPorPersonaAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\ListarActividadFinanciera\IListarActividadFinancieraAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerActividadadFinancieraPorId\IObtenerActividadadFinancieraPorIdAD.cs" />
+    <Compile Include="AccesoADatos\ActividadFinanciera\ObtenerActividadadFinancieraPorNombre\IObtenerActividadadFinancieraPorNombreAD.cs" />
+    <Compile Include="AccesoADatos\ActividadPersona\ActualizarActividadPersona\IActualizarActividadPersonaAD.cs" />
+    <Compile Include="AccesoADatos\ActividadPersona\AgregarActividadPersona\IAgregarActividadPersonaAD.cs" />
+    <Compile Include="AccesoADatos\ActividadPersona\ListaDeActividadPersona\IListaDeActividadPersonaAD.cs" />
+    <Compile Include="AccesoADatos\ActividadPersona\ObtenerActividadPersonaPorId\IObtenerActividadPersonaPorIdAD.cs" />
+    <Compile Include="AccesoADatos\AnalisisPersona\AgregarAnalisisPersona\IAgregarAnalisisPersonaAD.cs" />
+    <Compile Include="AccesoADatos\AnalisisPersona\ListarAnalisisPersona\IListarAnalisisPersonaAD.cs" />
+    <Compile Include="AccesoADatos\AnalisisPersona\ObtenerAnalisisPorPersona\IObtenerAnalisisPorPersonaAD.cs" />
+    <Compile Include="AccesoADatos\AnalizarPersona\IAnalizarPersonaAD.cs" />
+    <Compile Include="AccesoADatos\ArchivosAnalisis\AgregarArchivoAnalisis\IAgregarArchivoAnalisisAD.cs" />
+    <Compile Include="AccesoADatos\ArchivosAnalisis\ListaDeArchivosAnalisis\IObtenerListaDeArchivoAnalisisAD.cs" />
+    <Compile Include="AccesoADatos\ArchivosAnalisis\ObtenerArchivoAnalisisPorId\IObtenerArchivoAnalisisPorIDAD.cs" />
+    <Compile Include="AccesoADatos\Bitacora\AgregarBitacora\IAgregarBitacoraAD.cs" />
+    <Compile Include="AccesoADatos\Bitacora\ListadoBitacora\IListadoBitacoraAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClaves\AgregarPalabrasClaves\IAgregarPalabrasClavesAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClaves\EditarPalabrasClaves\IEditarPalabrasClavesAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClaves\ListaDePalabrasClaves\IListaDePalabrasClavesAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClaves\ObtenerPalabrasClavesPorId\IObtenerPalabrasClavesPorIdAD.cs" />
+    <Compile Include="AccesoADatos\PalabrasClaves\ObtenerPalabrasClavesPorPalabra\IObtenerPalabrasClavesPorPalabraAD.cs" />
     <Compile Include="AccesoADatos\Persona\AgregarPersona\IAgregarPersonaAD.cs" />
     <Compile Include="AccesoADatos\Persona\EditarPersona\IEditarPersonaAD.cs" />
     <Compile Include="AccesoADatos\Persona\EliminarPersona\IEliminarPersonaAD.cs" />
     <Compile Include="AccesoADatos\Persona\ListaDePersonas\IObtenerListaDePersonasAD.cs" />
+    <Compile Include="AccesoADatos\Persona\ObtenerPersonaPorIdentificacion\IObtenerPersonaPorIdentificacionAD.cs" />
     <Compile Include="AccesoADatos\Persona\ObtenerPersonaPorId\IObtenerPersonaPorIdAD.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadFinanciera\AgregarActividadFinanciera\IAgregarActividadFinancieraLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadFinanciera\EditarActividadFinanciera\IEditarActividadFinancieraLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadFinanciera\ListaIdActividadesFinancierasPorPersona\IListaIdActividadesFinancierasPorPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadFinanciera\ListarActividadFinanciera\IListarActividadFinancieraLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadFinanciera\ObtenerActividadadFinancieraPorId\IObtenerActividadadFinancieraPorIdLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadFinanciera\ObtenerActividadadFinancieraPorNombre\IObtenerActividadadFinancieraPorNombreLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadPersona\ActualizarActividadPersona\IActualizarActividadPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadPersona\AgregarActividadPersona\IAgregarActividadPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadPersona\ListaDeActividadPersona\IListaDeActividadPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\ActividadPersona\ObtenerActividadPersonaPorId\IObtenerActividadPersonaPorIdLN.cs" />
+    <Compile Include="LogicaDeNegocio\AnalisisPersona\AgregarAnalisisPersona\IAgregarAnalisisPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\AnalisisPersona\ListarAnalisisPersona\IListarAnalisisPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\AnalisisPersona\ObtenerAnalisisPorPersona\IObtenerAnalisisPorPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\ArchivosAnalisis\AgregarArchivoAnalisis\IAgregarArchivoAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ListaDeArchivosAnalisis\IObtenerListaDeArchivoAnalisisLN.cs" />
+    <Compile Include="LogicaDeNegocio\ArchivosAnalisis\ObtenerArchivoAnalisisPorId\IObtenerArchivoAnalisisPorIDLN.cs" />
+    <Compile Include="LogicaDeNegocio\Bitacora\AgregarBitacora\IAgregarBitacoraLN.cs" />
+    <Compile Include="LogicaDeNegocio\Bitacora\ListadoBitacora\IListadoBitacoraLN.cs" />
     <Compile Include="LogicaDeNegocio\General\GestionDeFechas\IFecha.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClaves\AgregarPalabrasClaves\IAgregarPalabrasClavesLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClaves\EditarPalabrasClaves\IEditarPalabrasClavesLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClaves\ListaDePalabrasClaves\IListaDePalabrasClavesLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClaves\ObtenerPalabrasClavesPorId\IObtenerPalabrasClavesPorIdLN.cs" />
+    <Compile Include="LogicaDeNegocio\PalabrasClaves\ObtenerPalabrasClavesPorPalabra\IObtenerPalabrasClavesPorPalabraLN.cs" />
     <Compile Include="LogicaDeNegocio\Persona\AgregarPersona\IAgregarPersonaLN.cs" />
+    <Compile Include="LogicaDeNegocio\Persona\AnalizarPersona\IAnalizarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Persona\EditarPersona\IEditarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Persona\EliminarPersona\IEliminarPersonaLN.cs" />
     <Compile Include="LogicaDeNegocio\Persona\ListaDePersonas\IObtenerListaDePersonasLN.cs" />
+    <Compile Include="LogicaDeNegocio\Persona\ObtenerActividadesFinancierasDisponibles\IObtenerActividadFinancierasDisponiblesLN.cs" />
+    <Compile Include="LogicaDeNegocio\Persona\ObtenerPersonaPorIdentificacion\IObtenerPersonaPorIdentificacionLN.cs" />
     <Compile Include="LogicaDeNegocio\Persona\ObtenerPersonaPorId\IObtenerPersonaPorIdLN.cs" />
     <Compile Include="ModelosParaUI\ActividadFinanciera\ActividadFinancieraDto.cs" />
     <Compile Include="ModelosParaUI\ActividadPersona\ActividadPersonaDto.cs" />
+    <Compile Include="ModelosParaUI\AnalisisPersona\AnalisisPersonaDto.cs" />
+    <Compile Include="ModelosParaUI\ArchivoAnalisis\ArchivoAnalisisDto.cs" />
+    <Compile Include="ModelosParaUI\Bitacora\BitacoraDto.cs" />
+    <Compile Include="ModelosParaUI\PalabrasClaves\PalabrasClavesDto.cs" />
     <Compile Include="ModelosParaUI\Persona\PersonaDto.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
 </Project>

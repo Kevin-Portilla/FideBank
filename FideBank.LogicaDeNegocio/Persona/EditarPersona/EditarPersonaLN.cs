@@ -14,7 +14,7 @@ namespace FideBank.LogicaDeNegocio.Persona.EditarPersona
 {
     public class EditarPersonaLN : IEditarPersonaLN
     {
-        private readonly IEditarPersonaAD _editarPersonaAD;
+        private IEditarPersonaAD _editarPersonaAD;
         private IFecha _fecha;
 
         public EditarPersonaLN()

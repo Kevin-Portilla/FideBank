@@ -1,0 +1,74 @@
+﻿@model IEnumerable<Fidebank.Abstracciones.ModelosParaUI.ActividadFinanciera.ActividadFinancieraDto>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>ListaDeActividadesFinancieras</h2>
+
+<p>
+    @Html.ActionLink("Registrar", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.NombreActividadFinanciera)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.NivelDeRiesgo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DescripcionActividadFinanciera)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FechaDeRegistro)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Estado)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreActividadFinanciera)
+            </td>
+            <td>
+                @(item.NivelDeRiesgo == 1 ? "Bajo" :
+              item.NivelDeRiesgo == 2 ? "Medio" :
+              item.NivelDeRiesgo == 3 ? "Alto" : "Desconocido")
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DescripcionActividadFinanciera)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeRegistro)
+            </td>
+            <td>
+                @(item.Estado ? "Activo" : "Inactivo")
+            </td>
+            <td>
+                @Html.ActionLink("Editar", "Edit", new { idDeLaActividadFinaABuscar = item.IdActividadFinanciera })
+            </td>
+        </tr>
+    }
+
+</table>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["mensaje"] != null)
+    {
+        <script>
+            Swal.fire({
+                title: '@(TempData["tipo"].ToString() == "success" ? "¡Éxito!" : "Aviso")',
+                text: '@TempData["mensaje"]',
+                icon: '@TempData["tipo"]',
+                confirmButtonText: 'Aceptar'
+            });
+        </script>
+    }
+}

@@ -13,7 +13,7 @@ namespace FideBank.LogicaDeNegocio.Persona.EliminarPersona
 {
     public class EliminarPersonaLN : IEliminarPersonaLN
     {
-        private readonly IEliminarPersonaAD _eliminarPersonaAD;
+        private IEliminarPersonaAD _eliminarPersonaAD;
         private IFecha _fecha;
 
         public EliminarPersonaLN()

@@ -1,0 +1,345 @@
+﻿@model IEnumerable<Fidebank.Abstracciones.ModelosParaUI.AnalisisPersona.AnalisisPersonaDto>
+@{
+    ViewBag.Title = "Historial de Análisis";
+}
+
+<style>
+        .page-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+            .page-header h2 {
+                color: #2a5298;
+                margin: 0;
+                font-size: 1.8rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: -1.5rem;
+            padding: 1.5rem;
+        }
+
+        .table {
+            width: 100%;
+            margin: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+            .table thead {
+                background: linear-gradient(135deg, #2a5298, #3498db);
+            }
+
+                .table thead th {
+                    color: white;
+                    font-weight: 600;
+                    padding: 1rem;
+                    text-align: left;
+                    font-size: 0.9rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    border: none;
+                    white-space: nowrap;
+                }
+
+                    .table thead th:first-child {
+                        border-top-left-radius: 10px;
+                    }
+
+                    .table thead th:last-child {
+                        border-top-right-radius: 10px;
+                    }
+
+            .table tbody tr {
+                transition: all 0.3s ease;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+                .table tbody tr:hover {
+                    background: #f8f9fa;
+                    transform: scale(1.01);
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                }
+
+            .table tbody td {
+                padding: 1rem;
+                color: #555;
+                vertical-align: middle;
+            }
+
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-sin-analisis {
+            background: #f5f5f5;
+            color: #757575;
+        }
+
+        .badge-bajo {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-medio {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .badge-alto {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .badge-critico {
+            background: #b71c1c;
+            color: white;
+        }
+
+        .stat-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #e3f2fd;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #1976d2;
+        }
+
+            .stat-box i {
+                font-size: 1.1rem;
+            }
+
+        .comment-cell {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-secondary-custom {
+            background: #f5f5f5;
+            color: #555;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid #e0e0e0;
+            margin-top: 1.5rem;
+        }
+
+            .btn-secondary-custom:hover {
+                background: #e0e0e0;
+                color: #333;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #999;
+        }
+
+            .empty-state i {
+                font-size: 4rem;
+                color: #ddd;
+                margin-bottom: 1rem;
+            }
+
+            .empty-state h3 {
+                color: #666;
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .empty-state p {
+                color: #999;
+            }
+    @@media
+        (max-width: 768px) {
+            .table-container
+
+        {
+            padding: 1rem;
+        }
+
+        .comment-cell {
+            max-width: 150px;
+        }
+
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-container {
+            animation: fadeIn 0.5s ease;
+        }
+</style>
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-history"></i> Historial de Análisis de la Persona
+    </h2>
+</div>
+
+<div class="table-container">
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.NivelDeRiesgoGenerado)</th>
+                        <th>@Html.DisplayNameFor(model => model.TotalDePalabrasClaveEncontradas)</th>
+                        <th>@Html.DisplayNameFor(model => model.CantidadDeArchivosEmparejados)</th>
+                        <th>@Html.DisplayNameFor(model => model.FechaDeAnalisis)</th>
+                        <th>@Html.DisplayNameFor(model => model.Comentario)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        string nivelRiesgo = "";
+                        string claseRiesgo = "";
+
+                        switch (item.NivelDeRiesgoGenerado)
+                        {
+                            case 0:
+                                nivelRiesgo = "Sin análisis";
+                                claseRiesgo = "badge-sin-analisis";
+                                break;
+                            case 1:
+                                nivelRiesgo = "Bajo";
+                                claseRiesgo = "badge-bajo";
+                                break;
+                            case 2:
+                                nivelRiesgo = "Medio";
+                                claseRiesgo = "badge-medio";
+                                break;
+                            case 3:
+                                nivelRiesgo = "Alto";
+                                claseRiesgo = "badge-alto";
+                                break;
+                            case 4:
+                                nivelRiesgo = "Crítico";
+                                claseRiesgo = "badge-critico";
+                                break;
+                            default:
+                                nivelRiesgo = "Desconocido";
+                                claseRiesgo = "badge-sin-analisis";
+                                break;
+                        }
+
+                        <tr>
+                            <td>
+                                <span class="badge @claseRiesgo">@nivelRiesgo</span>
+                            </td>
+                            <td>
+                                <div class="stat-box">
+                                    <i class="fas fa-key"></i>
+                                    <span>@Html.DisplayFor(modelItem => item.TotalDePalabrasClaveEncontradas)</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="stat-box">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>@Html.DisplayFor(modelItem => item.CantidadDeArchivosEmparejados)</span>
+                                </div>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FechaDeAnalisis)
+                            </td>
+                            <td>
+                                <div class="comment-cell" title="@item.Comentario">
+                                    @if (!string.IsNullOrEmpty(item.Comentario))
+                                    {
+                                        @item.Comentario
+                                    }
+                                    else
+                                    {
+                                        <span style="color: #999; font-style: italic;">Sin comentarios</span>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="fas fa-chart-line"></i>
+            <h3>No hay análisis registrados</h3>
+            <p>Esta persona aún no tiene análisis de riesgo realizados.</p>
+        </div>
+    }
+</div>
+
+<div>
+    @Html.ActionLink("Regresar a Lista de Análisis", "ListaAnalisisPersona", null, new { @class = "btn-secondary-custom" })
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["mensaje"] != null)
+    {
+        <script>
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: false,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
+            });
+
+            Toast.fire({
+                icon: '@TempData["tipo"]',
+                title: '@TempData["mensaje"]'
+            });
+        </script>
+    }
+}

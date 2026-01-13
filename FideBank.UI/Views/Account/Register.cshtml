@@ -1,0 +1,291 @@
+﻿@model FideBank.UI.Models.RegisterViewModel
+@{
+    ViewBag.Title = "Registrarse";
+    Layout = null;
+    var rolOpciones = new List<SelectListItem>
+{
+        new SelectListItem { Value = "Administrador", Text = "Administrador" },
+        new SelectListItem { Value = "Analista", Text = "Analista" }
+    };
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - FideBank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Fondo con imagen de billetes */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url('https://plus.unsplash.com/premium_photo-1680363254554-d1c63ad8d33d?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/contain;
+                background-repeat: repeat;
+                filter: blur(6px);
+                transform: scale(1.05);
+                z-index: -2;
+            }
+
+            /* Overlay oscuro con gradiente azul */
+            body::after {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, rgba(30, 60, 114, 0.85) 0%, rgba(42, 82, 152, 0.85) 50%, rgba(52, 152, 219, 0.75) 100%);
+                z-index: -1;
+            }
+
+        .register-container {
+            display: flex;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .register-form-section {
+            width: 100%;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2a5298 0%, #3498db 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .welcome-text {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+            .form-control:focus, .form-select:focus {
+                outline: none;
+                border-color: #3498db;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.15);
+            }
+
+        .form-select {
+            cursor: pointer;
+        }
+
+        .text-danger {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #3498db 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(30, 60, 114, 0.4);
+            letter-spacing: 0.3px;
+            margin-top: 10px;
+        }
+
+            .btn-register:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(52, 152, 219, 0.5);
+                background: linear-gradient(135deg, #2a5298 0%, #3498db 50%, #5dade2 100%);
+            }
+
+            .btn-register:active {
+                transform: translateY(-1px);
+            }
+
+        .links-container {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+            .links-container a {
+                color: #2a5298;
+                text-decoration: none;
+                font-size: 0.95rem;
+                font-weight: 600;
+                transition: color 0.3s ease;
+            }
+
+                .links-container a:hover {
+                    color: #3498db;
+                    text-decoration: underline;
+                }
+
+        .password-hint {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        @@media (max-width: 992px) {
+            .register-container {
+                max-width: 500px;
+            }
+
+            .register-form-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            body::before {
+                filter: blur(8px);
+                background-size: auto 60%;
+            }
+
+            .register-container {
+                max-width: 100%;
+            }
+
+            .register-form-section {
+                padding: 30px 20px;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-form-section">
+            <div class="logo">FideBank</div>
+            <div class="welcome-text">Crea tu cuenta empresarial</div>
+
+            <h4 class="form-title">Crear Nueva Cuenta</h4>
+
+            @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary("", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Email, "Correo Electrónico", new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "ejemplo@fidebank.com" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Password, "Contraseña", new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Crea una contraseña segura" })
+                    <small class="password-hint">Mínimo 6 caracteres</small>
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ConfirmPassword, "Confirmar Contraseña", new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "Confirma tu contraseña" })
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Rol, "Rol de Usuario", new { @class = "form-label" })
+                    @Html.DropDownList(
+                        "Rol",
+                        new SelectList(rolOpciones, "Value", "Text"),
+                        "--- Seleccione un Rol ---",
+                        new { @class = "form-select" }
+                    )
+                    @Html.ValidationMessageFor(m => m.Rol, "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn-register">Crear Cuenta</button>
+
+                <div class="links-container">
+                    <p style="margin-bottom: 10px; color: #666;">¿Ya tienes una cuenta?</p>
+                    @Html.ActionLink("Iniciar Sesión", "Login")
+                </div>
+            }
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @Scripts.Render("~/bundles/jqueryval")
+</body>
+</html>

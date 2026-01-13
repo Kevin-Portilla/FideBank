@@ -1,0 +1,293 @@
+﻿@model IEnumerable<Fidebank.Abstracciones.ModelosParaUI.AnalisisPersona.AnalisisPersonaDto>
+@{
+    ViewBag.Title = "Lista de Análisis de Personas";
+}
+
+<style>
+        .page-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+            .page-header h2 {
+                color: #2a5298;
+                margin: 0;
+                font-size: 1.8rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: -1.5rem;
+            padding: 1.5rem;
+        }
+
+        .table {
+            width: 100%;
+            margin: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+            .table thead {
+                background: linear-gradient(135deg, #2a5298, #3498db);
+            }
+
+                .table thead th {
+                    color: white;
+                    font-weight: 600;
+                    padding: 1rem;
+                    text-align: left;
+                    font-size: 0.9rem;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    border: none;
+                    white-space: nowrap;
+                }
+
+                    .table thead th:first-child {
+                        border-top-left-radius: 10px;
+                    }
+
+                    .table thead th:last-child {
+                        border-top-right-radius: 10px;
+                    }
+
+            .table tbody tr {
+                transition: all 0.3s ease;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+                .table tbody tr:hover {
+                    background: #f8f9fa;
+                    transform: scale(1.01);
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                }
+
+            .table tbody td {
+                padding: 1rem;
+                color: #555;
+                vertical-align: middle;
+                white-space: nowrap;
+            }
+
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-fisica {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-juridica {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .badge-sin-analisis {
+            background: #f5f5f5;
+            color: #757575;
+        }
+
+        .badge-bajo {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-medio {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .badge-alto {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .badge-critico {
+            background: #b71c1c;
+            color: white;
+        }
+
+        .action-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+            .action-link:hover {
+                background: #1976d2;
+                color: white;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(25, 118, 210, 0.3);
+            }
+
+        @@media (max-width: 768px) {
+            .table-container {
+                padding: 1rem;
+            }
+        }
+    @@keyframes
+        fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .table-container {
+            animation: fadeIn 0.5s ease;
+        }
+</style>
+
+<div class="page-header">
+    <h2>
+        <i class="fas fa-chart-line"></i> Lista de Análisis de Personas
+    </h2>
+</div>
+
+<div class="table-container">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Tipo de Identificación</th>
+                    <th>Nombre</th>
+                    <th>Primer Apellido</th>
+                    <th>Segundo Apellido</th>
+                    <th>Estado de Riesgo Actual</th>
+                    <th>Fecha del Último Análisis</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    string tipoIdentificacion = "";
+                    string claseTipo = "";
+                    switch (item.Persona.TipoIdentificacion)
+                    {
+                        case 1:
+                            tipoIdentificacion = "Física";
+                            claseTipo = "badge-fisica";
+                            break;
+                        case 2:
+                            tipoIdentificacion = "Jurídica";
+                            claseTipo = "badge-juridica";
+                            break;
+                        default:
+                            tipoIdentificacion = "Desconocido";
+                            claseTipo = "badge-sin-analisis";
+                            break;
+                    }
+
+                    string estadoRiesgo = "";
+                    string claseRiesgo = "";
+                    switch (item.Persona.EstadoDeRiesgo)
+                    {
+                        case 0:
+                            estadoRiesgo = "Sin análisis";
+                            claseRiesgo = "badge-sin-analisis";
+                            break;
+                        case 1:
+                            estadoRiesgo = "Bajo";
+                            claseRiesgo = "badge-bajo";
+                            break;
+                        case 2:
+                            estadoRiesgo = "Medio";
+                            claseRiesgo = "badge-medio";
+                            break;
+                        case 3:
+                            estadoRiesgo = "Alto";
+                            claseRiesgo = "badge-alto";
+                            break;
+                        case 4:
+                            estadoRiesgo = "Crítico";
+                            claseRiesgo = "badge-critico";
+                            break;
+                        default:
+                            estadoRiesgo = "Desconocido";
+                            claseRiesgo = "badge-sin-analisis";
+                            break;
+                    }
+
+                    <tr>
+                        <td>
+                            <span class="badge @claseTipo">@tipoIdentificacion</span>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.Persona.NombrePersona)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Persona.PrimerApellidoPersona)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Persona.SegundoApellidoPersona)</td>
+                        <td>
+                            <span class="badge @claseRiesgo">@estadoRiesgo</span>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaDeAnalisis)</td>
+                        <td>
+                            @Html.ActionLink("Ver todos los análisis", "ListaAnalisisPersonaPorPersona", new { idDelPersonaABuscar = item.Persona.IdPersona }, new { @class = "action-link" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["mensaje"] != null)
+    {
+        <script>
+            // Toast para mensajes de éxito/información
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: false,
+                didOpen: (toast) => {
+                    toast.addEventListener('mouseenter', Swal.stopTimer)
+                    toast.addEventListener('mouseleave', Swal.resumeTimer)
+                }
+            });
+
+            Toast.fire({
+                icon: '@TempData["tipo"]',
+                title: '@TempData["mensaje"]'
+            });
+        </script>
+    }
+}
